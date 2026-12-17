@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="在 DeepSeek Harness 桌面客户端中连接元系 OriginLink MCP 服务：产品介绍、安装与连接、获取访问令牌、配置连接与权限说明。">
+<meta name="theme-color" content="#fbfaf7">
+<title>DeepSeek Harness 接入说明 · 元系 OriginLink</title>
+<link rel="icon" href="https://www.originlink.top/assets/logo-mark.png" type="image/png">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --surface: #ffffff;
+    --ink: #131620;
+    --ink-soft: #4d5261;
+    --ink-mute: #7b8090;
+    --line: #e6e3db;
+    --green: #38745a;
+    --green-deep: #2b5b46;
+    --mint: #eff6f1;
+    --mint-line: #d5e6dc;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --shadow: 0 18px 50px rgba(19, 22, 32, .06), 0 2px 8px rgba(19, 22, 32, .04);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--green); text-decoration: none; }
+  a:hover { color: var(--green-deep); text-decoration: underline; text-underline-offset: 3px; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .92em;
+    background: #f1f0eb;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1px 6px;
+    color: #2f3442;
+    word-break: break-word;
+  }
+  .wrap { width: min(880px, calc(100% - 40px)); margin: 0 auto; }
+  header.top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 22px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 650; letter-spacing: .01em; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 2px 8px rgba(19, 22, 32, .18); }
+  .brand:hover { text-decoration: none; color: var(--ink); }
+  .top nav { display: flex; gap: 20px; font-size: 14px; }
+  .top nav a { color: var(--ink-soft); }
+  .hero { padding: 52px 0 34px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--mint); color: var(--green-deep); border: 1px solid var(--mint-line);
+    font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+  }
+  .hero h1 {
+    font-size: clamp(30px, 5vw, 44px); line-height: 1.22; letter-spacing: -.02em;
+    margin: 18px 0 12px; font-weight: 700;
+  }
+  .hero p.lead { font-size: 17px; color: var(--ink-soft); margin: 0; max-width: 680px; }
+  .meta-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px; margin-top: 28px;
+  }
+  .meta-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+    padding: 14px 16px;
+  }
+  .meta-card .k { font-size: 12px; color: var(--ink-mute); letter-spacing: .04em; margin-bottom: 4px; }
+  .meta-card .v { font-size: 14px; color: var(--ink); word-break: break-word; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+    padding: 28px; margin: 18px 0; box-shadow: var(--shadow);
+  }
+  .card h2 { margin: 0 0 16px; font-size: 20px; letter-spacing: -.01em; }
+  .card h3 { margin: 22px 0 8px; font-size: 15px; color: var(--ink); }
+  .card p { margin: 8px 0; color: var(--ink-soft); font-size: 15px; }
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 22px; }
+  .steps > li { position: relative; padding-left: 42px; }
+  .steps > li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 0; top: 1px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--green); color: #fff; font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .steps h3 { margin: 0 0 6px; font-size: 16px; }
+  .steps p { margin: 4px 0; }
+  pre {
+    margin: 10px 0; padding: 14px 16px; background: #131620; color: #f2f4f7;
+    border-radius: 12px; overflow-x: auto; font-size: 13px; line-height: 1.6;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  pre code { background: none; border: 0; padding: 0; color: inherit; font-size: inherit; }
+  .callout {
+    background: var(--mint); border: 1px solid var(--mint-line); color: #234b3a;
+    border-radius: 14px; padding: 13px 16px; font-size: 14px; margin: 14px 0 0;
+  }
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 14px; }
+  th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; color: var(--ink-mute); font-weight: 600; letter-spacing: .03em; }
+  td { color: var(--ink-soft); }
+  td:first-child { color: var(--ink); font-weight: 550; white-space: nowrap; }
+  .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 6px; }
+  .feature { background: #fbfaf7; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .feature strong { display: block; font-size: 14px; margin-bottom: 3px; }
+  .feature span { font-size: 13px; color: var(--ink-soft); }
+  details {
+    border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 10px 0;
+    background: #fbfaf7;
+  }
+  details summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink); }
+  details p { margin: 8px 0 0; font-size: 14px; }
+  footer { padding: 26px 0 46px; color: var(--ink-mute); font-size: 13px; border-top: 1px solid var(--line); margin-top: 30px; }
+  footer .foot-links { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
+  footer a { color: var(--ink-soft); }
+  @media (max-width: 640px) {
+    .meta-grid, .features { grid-template-columns: 1fr; }
+    .card { padding: 20px; border-radius: 20px; }
+    .hero { padding: 32px 0 20px; }
+    .top nav { display: none; }
+    td:first-child { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://www.originlink.top/">
+      <img src="https://www.originlink.top/assets/logo-mark.png" alt="元系 OriginLink" width="34" height="34">
+      <span>元系 OriginLink</span>
+    </a>
+    <nav aria-label="页面导航">
+      <a href="#install">接入步骤</a>
+      <a href="#permissions">权限说明</a>
+      <a href="#capabilities">能力</a>
+      <a href="#clients">支持范围</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">DeepSeek Harness · MCP 连接器</span>
+    <h1>把元系项目上下文<br>接入 DeepSeek Harness</h1>
+    <p class="lead">元系 OriginLink 是个人项目记忆与 AI 协作工作空间，让 AI 延续工作，并将成果沉淀回项目。通过官方远程 MCP 服务，在授权范围内读取项目与任务上下文、回传执行反馈与任务成果、把 AI 对话整理为资料。无需新增插件包，也不需要 API Key。</p>
+    <div class="meta-grid">
+      <div class="meta-card"><div class="k">MCP 服务端点</div><div class="v"><code>https://api.originlink.top/mcp</code></div></div>
+      <div class="meta-card"><div class="k">传输协议</div><div class="v">Streamable HTTP</div></div>
+      <div class="meta-card"><div class="k">鉴权方式</div><div class="v">Bearer 访问令牌（<code>yxm_</code> 开头，元系 App 签发）</div></div>
+      <div class="meta-card"><div class="k">写入策略</div><div class="v">默认关闭；回传先进入待核对，不直接修改正式数据</div></div>
+    </div>
+  </section>
+
+  <main>
+    <section class="card" id="install">
+      <h2>接入步骤</h2>
+      <ol class="steps">
+        <li>
+          <h3>安装 dsh-mcp-connector 连接器插件</h3>
+          <p>在已安装 DeepSeek Harness（DSH）桌面客户端的环境中执行对应命令，然后<strong>完全退出并重新启动 DSH</strong>。</p>
+          <pre><code># DSH Desktop
+dsh plugin --profile desktop add dsh-mcp-connector
+
+# 默认 Web
+dsh plugin --profile web add dsh-mcp-connector</code></pre>
+        </li>
+        <li>
+          <h3>在元系 App 创建连接并复制访问令牌</h3>
+          <p>打开元系 App → <strong>设置 → 外部 AI 连接 → 添加连接</strong>，为连接命名并选择允许读取的项目，保存后复制访问令牌。</p>
+          <p>令牌以 <code>yxm_</code> 开头，明文只显示一次；请妥善保管，不要发送给他人或提交到代码仓库。读取范围仅限该连接选中的项目，写入默认关闭。</p>
+        </li>
+        <li>
+          <h3>在 DSH 中配置元系连接器</h3>
+          <p>打开 DSH 左侧 <strong>MCP连接器 → 市场</strong>，点击「刷新连接器目录」，搜索「元系」或「OriginLink」，打开卡片详情后点击「配置」，粘贴访问令牌并提交。</p>
+          <p>插件会先使用该令牌完成一次 MCP 握手验证，验证通过后凭据才会保存在你的 DSH 本机，不会覆盖原有可用配置。</p>
+          <div class="callout">若市场暂未显示元系卡片：可在「MCP连接器 → ＋ 添加连接 → 市场卡片」粘贴连接器描述文件地址进行本地验收；正式收录后即可在市场直接刷新获取。</div>
+        </li>
+        <li>
+          <h3>做一次只读验证</h3>
+          <p>在 DSH 会话中直接输入：</p>
+          <pre><code>列出我元系里已授权的项目，并简要说明每个项目的最新进展；只读，不要修改任何数据。</code></pre>
+          <p>能返回授权项目即表示连通。若返回 401，请检查令牌是否完整、是否已轮换；若返回 404，请确认端点为 <code>https://api.originlink.top/mcp</code>。</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card" id="permissions">
+      <h2>权限与写入边界</h2>
+      <table>
+        <thead><tr><th>项目</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>读取范围</td><td>仅限该连接在元系 App 中选定的项目白名单；越权访问会被服务端拒绝（<code>mcp_project_not_authorized</code>）。</td></tr>
+          <tr><td>写入默认状态</td><td>关闭（<code>write_scope=none</code>）。普通只读连接可直接使用项目与任务上下文读取。</td></tr>
+          <tr><td>开启写入</td><td>需在元系 App「设置 → 外部 AI 连接」中为该连接显式设置 <code>write_scope</code>，并开启所需的协作权限：<code>submit_deliverable</code>（执行反馈 / 进展与成果回传）、<code>save_conversation</code>（对话整理）、<code>auto_save_conversation</code>（自动沉淀，可选且默认关闭）。</td></tr>
+          <tr><td>项目读取</td><td>读取授权项目的背景、进展、关键决策与行动上下文，以及资料检索与正文；只读，不修改任何数据。</td></tr>
+          <tr><td>执行反馈</td><td>在 DSH 对话中把任务执行反馈回传到对应行动；需开启上述写入与协作权限，回传内容进入待核对。</td></tr>
+          <tr><td>成果回传</td><td>把任务成果回传到对应项目 / 行动；任务链路须携带真实 <code>task_id</code> / <code>action_id</code>，回传内容进入待核对，不直接改正式记录。</td></tr>
+          <tr><td>回传去向</td><td>所有回传先进入元系对应项目 / 个人资料库的<strong>待核对</strong>，由你人工确认后才成为正式记录；可忽略不需要的回传，确认结果会在多端同步。</td></tr>
+          <tr><td>凭证保护</td><td>访问令牌仅保存在用户本机的 DSH 配置中；服务端每次按连接实时权限裁决，外部 AI 无法自称绕过授权。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="capabilities">
+      <h2>可以做什么</h2>
+      <div class="features">
+        <div class="feature"><strong>项目上下文读取</strong><span>读取授权项目的背景、最新进展、关键决策、下一步与已确认记忆；只读，不修改数据。</span></div>
+        <div class="feature"><strong>外部 AI 任务协作</strong><span>读取真实任务边界、<code>task_id</code> 与 <code>action_id</code>，在正确范围内承接任务。</span></div>
+        <div class="feature"><strong>执行反馈与成果回传</strong><span>把执行反馈与任务成果回传对应项目 / 行动待核对，确认后入库，不直接改正式记录。</span></div>
+        <div class="feature"><strong>拿来 AI 对话</strong><span>将当前对话总结或指定的历史对话整理为资料，存入个人资料库待确认或按授权自动沉淀。</span></div>
+      </div>
+      <h3>连接后可发现的 MCP 工具</h3>
+      <p><code>mcp__yuanxi__list_projects</code> · <code>mcp__yuanxi__get_project</code> · <code>mcp__yuanxi__search_materials</code> · <code>mcp__yuanxi__get_material</code> · <code>mcp__yuanxi__yx_get_task_context</code> · <code>mcp__yuanxi__yx_submit_content</code>（写入） · <code>mcp__yuanxi__yx_submit_deliverable</code>（写入）</p>
+    </section>
+
+    <section class="card" id="clients">
+      <h2>支持的客户端范围</h2>
+      <p>本连接器面向 <strong>DeepSeek Harness 桌面客户端</strong>（含 <code>dsh-mcp-connector</code> 插件环境的桌面 / Web 配置），通过 MCP 协议接入。</p>
+      <div class="callout">普通 <strong>DeepSeek 手机 App 不提供 MCP 连接器能力，不在本连接器支持范围内</strong>；请勿在手机 App 中寻找本卡片或尝试配置 MCP 连接。</div>
+    </section>
+
+    <section class="card" id="faq">
+      <h2>常见问题</h2>
+      <details>
+        <summary>市场里暂时找不到元系连接器？</summary>
+        <p>确认已安装 <code>dsh-mcp-connector</code> 插件并完全重启 DSH，然后在「MCP连接器 → 市场」点击「刷新连接器目录」。公共目录同步存在缓存，合并后稍等片刻再刷新即可。</p>
+      </details>
+      <details>
+        <summary>为什么看不到写入类工具，或调用被拒？</summary>
+        <p>写入默认关闭。请先在元系 App 中为该连接开启 <code>write_scope</code> 与对应协作权限，再在 DSH 中重新连接或刷新目录重新发现工具。</p>
+      </details>
+      <details>
+        <summary>普通 DeepSeek 手机 App 可以使用吗？</summary>
+        <p>不可以。本连接器依赖 MCP 协议与 <code>dsh-mcp-connector</code> 插件，仅在 DeepSeek Harness 桌面客户端环境可用；普通 DeepSeek 手机 App 不支持 MCP 连接器。</p>
+      </details>
+      <details>
+        <summary>令牌泄露或需要轮换怎么办？</summary>
+        <p>回到元系 App 对应连接重新签发或撤销令牌，旧令牌立即失效；然后在 DSH 连接配置中替换为新的 <code>yxm_</code> 令牌即可，无需重新安装连接器。</p>
+      </details>
+      <details>
+        <summary>连接器是否收费？</summary>
+        <p>连接器本身不单独收费。元系应用的功能、订阅与额度以应用内说明及官网为准。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-links">
+      <a href="https://www.originlink.top/">官网</a>
+      <a href="https://mindyzhu.github.io/Originlink-iOS/privacy.html">隐私政策</a>
+      <a href="https://mindyzhu.github.io/Originlink-iOS/terms.html">服务条款</a>
+      <a href="https://mindyzhu.github.io/Originlink-iOS/support.html">技术支持</a>
+    </div>
+    <div>© 元系 OriginLink · 换一个 AI，项目也能接着做。</div>
+  </footer>
+</div>
+</body>
+</html>
