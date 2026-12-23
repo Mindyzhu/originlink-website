@@ -3,14 +3,17 @@
    仅使用既有品牌资源（assets/logo-mark.png），不重设计 Logo。 */
 
 :root {
+  /* 与元系官网同规范：暖白纸面 / 深绿标题 / 冷灰正文 / 薄荷绿点缀 */
   --page-bg: #ffffff;
-  --text: #1c1f1d;
+  --paper: #f8faf6;
+  --ink: #163b2d;
+  --text: #163b2d;
   --text-secondary: #3f4541;
   --text-muted: #767d78;
-  --line: #e4e7e3;
-  --line-soft: #eff1ee;
+  --line: #dfe7dd;
+  --line-soft: #eaf0e7;
   --brand: #2f6f52;
-  --card-bg: #fafbf9;
+  --card-bg: #f8faf6;
   --doc-width: 720px;
 
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
@@ -47,13 +50,13 @@ body.share-page {
 /* ---------- 顶部：仅保留小尺寸 Logo ---------- */
 .share-header { border-bottom: 1px solid var(--line-soft); }
 .share-header .share-width { min-height: 54px; display: flex; align-items: center; }
-.share-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary); }
+.share-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
 .share-brand img { display: block; width: 20px; height: 20px; border-radius: 5px; }
 .share-brand span { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
 
-/* ---------- 文档主体 ---------- */
-.share-main { flex: 1 0 auto; }
-.share-main .share-width { padding-top: 40px; padding-bottom: 48px; }
+/* ---------- 文档主体：内容决定高度，底部品牌卡片紧跟正文 ---------- */
+.share-main { flex: 0 0 auto; }
+.share-main .share-width { padding-top: 30px; padding-bottom: 44px; }
 
 .report {
   background: transparent;
@@ -65,7 +68,7 @@ body.share-page {
 
 .report-head {
   border-bottom: 1px solid var(--line);
-  padding-bottom: 18px;
+  padding-bottom: 14px;
   margin-bottom: 0;
 }
 .report-kicker { display: none; }
@@ -75,29 +78,29 @@ body.share-page {
   line-height: 1.32;
   letter-spacing: -0.025em;
   font-weight: 650;
-  color: var(--text);
+  color: var(--ink);
   word-break: break-word;
 }
 .report-meta {
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   font-size: 13px;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
-/* 内容分区：按实际存在的字段渲染，空模块不显示 */
+/* 内容分区：只在模块之间画线，条目靠行距自然分隔；空模块不显示 */
 .report-section {
-  margin-top: 28px;
-  padding-top: 22px;
+  margin-top: 24px;
+  padding-top: 20px;
   border-top: 1px solid var(--line-soft);
 }
 .report-section:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
 .report-h {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.03em;
-  color: var(--text-secondary);
+  color: var(--ink);
 }
 .report-p {
   margin: 0;
@@ -109,15 +112,14 @@ body.share-page {
 }
 .report-list { list-style: none; margin: 0; padding: 0; }
 .report-list li {
-  padding: 11px 0;
-  border-bottom: 1px solid var(--line-soft);
+  padding: 7px 0;
   font-size: 14.5px;
   line-height: 1.75;
   color: var(--text-secondary);
   word-break: break-word;
 }
 .report-list li:first-child { padding-top: 0; }
-.report-list li:last-child { padding-bottom: 0; border-bottom: 0; }
+.report-list li:last-child { padding-bottom: 0; }
 .report-list li::before { display: none; }
 .report-empty { margin: 0; font-size: 14px; color: var(--text-muted); line-height: 1.8; }
 
@@ -185,11 +187,11 @@ body.share-page {
 @media (max-width: 720px) {
   .share-width { padding-inline: 20px; }
   .share-header .share-width { min-height: 48px; }
-  .share-main .share-width { padding-top: 28px; padding-bottom: 36px; }
+  .share-main .share-width { padding-top: 24px; padding-bottom: 32px; }
   .report-title { font-size: clamp(23px, 6.2vw, 28px); }
-  .report-section { margin-top: 24px; padding-top: 18px; }
+  .report-section { margin-top: 20px; padding-top: 16px; }
   .report-p { font-size: 14.5px; line-height: 1.8; }
-  .report-list li { font-size: 14px; padding: 10px 0; }
+  .report-list li { font-size: 14px; padding: 6px 0; }
   .report.state { padding: 40px 0 48px; }
   .share-footer .share-width { padding-top: 20px; padding-bottom: 24px; }
   .share-brand-card { padding: 14px 16px; }
