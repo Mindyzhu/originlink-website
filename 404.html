@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>元系 OriginLink</title>
+</head>
+<body>
+<script>
+/* GitHub Pages 静态托管：/s/<token> 没有对应文件时会落到 404.html。
+   这里把 token 交给 share.html 处理，避免改动 DNS / 托管 rewrite。
+   非 /s/ 路径保持静默，不改变原有 404 行为语义（仅展示同一品牌提示）。 */
+(function () {
+  var m = location.pathname.match(/^\/s\/([A-Za-z0-9_-]{10,128})\/?$/);
+  if (m) {
+    location.replace('/share.html?token=' + encodeURIComponent(m[1]));
+  }
+})();
+</script>
+<noscript><p>页面不可用，请前往 <a href="https://www.originlink.top">元系官网</a>。</p></noscript>
+</body>
+</html>

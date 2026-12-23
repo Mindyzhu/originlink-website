@@ -1,0 +1,162 @@
+/* 元系 OriginLink — 公开项目分享页
+   复用 styles.css 的品牌变量（--paper / --ink / --body / --line / --lilac），
+   仅补充本页布局。极简克制：暖白纸面、深绿标题、细线分层、轻卡片，无仪表盘。 */
+
+/* ---------- 页面骨架 ---------- */
+.share-page { min-height: 100vh; display: flex; flex-direction: column; }
+.share-page .site-header { background: var(--paper); }
+.share-main { flex: 1 0 auto; }
+
+.share-wrap {
+  max-width: 760px;
+  padding-top: clamp(40px, 6vw, 76px);
+  padding-bottom: clamp(48px, 8vw, 96px);
+}
+
+/* ---------- 报告卡（轻量：细描边 + 留白，不用嵌套卡片） ---------- */
+.report {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(28px, 5vw, 52px);
+  box-shadow: 0 20px 50px rgba(22, 59, 45, 0.05);
+}
+
+.report-head { border-bottom: 1px solid var(--line-soft); padding-bottom: 28px; margin-bottom: 32px; }
+.report-kicker {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--lilac);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.report-title {
+  margin: 0;
+  font-size: clamp(28px, 4.4vw, 40px);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  font-weight: 640;
+  color: var(--ink);
+  word-break: break-word;
+}
+.report-meta {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--body-light);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 内容分区 ---------- */
+.report-section { margin-top: 34px; }
+.report-section:first-of-type { margin-top: 0; }
+.report-h {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--body-light);
+}
+.report-p {
+  margin: 0;
+  font-size: clamp(15px, 1.5vw, 16px);
+  line-height: 1.9;
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.report-list { list-style: none; margin: 0; padding: 0; }
+.report-list li {
+  position: relative;
+  padding: 13px 0 13px 22px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: clamp(14px, 1.4vw, 15.5px);
+  line-height: 1.75;
+  color: var(--ink-soft);
+  word-break: break-word;
+}
+.report-list li:last-child { border-bottom: 0; }
+.report-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px; top: 21px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--lilac);
+}
+.report-list--result li::before { border-radius: 1px; transform: rotate(45deg); }
+
+.report-empty {
+  margin: 0;
+  font-size: 14px;
+  color: var(--body-light);
+  line-height: 1.8;
+}
+
+/* ---------- 状态页（过期 / 撤销 / 无效 / 不可用） ---------- */
+.state {
+  text-align: center;
+  padding: clamp(52px, 9vw, 90px) clamp(24px, 5vw, 52px);
+}
+.state-icon {
+  width: 54px; height: 54px;
+  margin: 0 auto 26px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--body-light);
+  font-size: 24px;
+  line-height: 1;
+}
+.state-title {
+  margin: 0 0 14px;
+  font-size: clamp(22px, 3.4vw, 30px);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  font-weight: 620;
+}
+.state-desc {
+  margin: 0 auto;
+  max-width: 460px;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--body);
+}
+.state-foot { margin-top: 30px; }
+.state-foot a {
+  font-size: 14px;
+  color: var(--lilac);
+  border-bottom: 1px solid var(--lilac);
+  padding-bottom: 3px;
+}
+.state-foot a:hover { color: var(--ink); border-color: var(--ink); }
+
+/* 加载占位 */
+.loading { color: var(--body-light); font-size: 14px; text-align: center; padding: 60px 0; }
+
+/* ---------- 品牌页脚 ---------- */
+.share-footer { background: var(--paper); }
+.brand-block { padding-block: clamp(40px, 6vw, 64px) clamp(28px, 4vw, 40px); }
+.brand-row { display: flex; align-items: center; gap: 12px; }
+.brand-row img { width: 30px; height: 30px; border-radius: 8px; }
+.brand-row .wordmark { font-size: 18px; font-weight: 650; letter-spacing: -0.02em; }
+.brand-line { margin: 18px 0 0; font-size: 15px; color: var(--body); line-height: 1.8; }
+.brand-download { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+.brand-download .btn-primary { min-height: 42px; padding: 0 20px; font-size: 14px; }
+.brand-download-note { font-size: 13px; color: var(--body-light); }
+
+/* ---------- 手机 ---------- */
+@media (max-width: 720px) {
+  .share-wrap { padding-top: 24px; padding-bottom: 52px; }
+  .report { border-radius: 14px; padding: 24px 20px; }
+  .report-head { padding-bottom: 22px; margin-bottom: 26px; }
+  .report-section { margin-top: 28px; }
+  .report-list li { padding-top: 11px; padding-bottom: 11px; }
+  .report-list li::before { top: 18px; }
+  .brand-block { padding-block: 34px 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}
